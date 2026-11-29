@@ -1,4 +1,4 @@
-Full name: Utkarsha Bapusaheb CHavan
+Full name: Utkarsha Bapusaheb Chavan
 Email: utkarshachavan176@gmail.com
 Video link:https://drive.google.com/file/d/15Zy8KxxSqpfrd2vTAoZLu5nhkk-WchAb/view?usp=sharing
 Run: python checker.py <path-to-unpacked-data-pack>
