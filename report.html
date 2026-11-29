@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline network | spring data health</title>
+<style>
+@page { size: A4; margin: 13mm 14mm; }
+:root { --ink:#172b35; --muted:#526773; --line:#d7e0e4; --teal:#176b68; --pale:#eaf3f1; --amber:#a85b13; --amber-bg:#fbf3e7; --red:#a33d35; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); font:10pt/1.35 "Segoe UI", Arial, sans-serif; }
+header { display:flex; align-items:flex-start; justify-content:space-between; border-bottom:2px solid var(--teal); padding-bottom:8px; }
+.kicker { color:var(--teal); font-size:8pt; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+h1 { font-size:23pt; line-height:1.05; margin:5px 0 3px; letter-spacing:-.03em; }
+.sub { color:var(--muted); font-size:9pt; }
+.stamp { border:1px solid var(--line); border-radius:8px; padding:7px 10px; color:var(--muted); font-size:8pt; text-align:right; white-space:nowrap; }
+.lede { margin:10px 0; padding:9px 11px; background:var(--pale); border-left:4px solid var(--teal); font-size:10.5pt; }
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:9px 0 10px; }
+.metric { border:1px solid var(--line); border-radius:7px; padding:7px 9px; }
+.metric strong { display:block; font-size:15pt; line-height:1.1; }
+.metric span { color:var(--muted); font-size:8pt; }
+h2 { margin:11px 0 5px; font-size:11pt; color:var(--teal); }
+table { width:100%; border-collapse:collapse; font-size:8.2pt; }
+th { text-align:left; color:var(--muted); font-size:7.5pt; text-transform:uppercase; letter-spacing:.07em; padding:4px 5px; border-bottom:1px solid var(--line); }
+td { vertical-align:top; padding:4.5px 5px; border-bottom:1px solid #e8edef; }
+td:first-child { font-weight:700; white-space:nowrap; }
+.tag { font-size:7pt; font-weight:700; white-space:nowrap; }
+.tag.good { color:var(--teal); } .tag.warn { color:var(--amber); } .tag.bad { color:var(--red); }
+.cols { display:grid; grid-template-columns:1.12fr .88fr; gap:12px; margin-top:5px; }
+.box { border:1px solid var(--line); border-radius:7px; padding:8px 10px; }
+.box h2 { margin:0 0 5px; }
+.box p { margin:4px 0; font-size:8.8pt; }
+.box ul { padding-left:15px; margin:4px 0; font-size:8.6pt; }
+.box li { margin:2px 0; }
+.decision { background:var(--amber-bg); border-color:#ecd7b9; }
+footer { border-top:1px solid var(--line); margin-top:8px; padding-top:5px; color:var(--muted); font-size:7.3pt; }
+@media print { body { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+</style>
+</head>
+<body>
+<header>
+ <div><div class="kicker">Field note · spring 2025 · 8 stations</div><h1>Use the data selectively.<br>Fix the clock first.</h1><div class="sub">Ridgeline Schools Weather Network · 1 March–11 April · all times UTC</div></div>
+ <div class="stamp">NETWORK HEALTH<br><strong>Conditional use</strong></div>
+</header>
+<p class="lede"><strong>Decision for Monday:</strong> keep the network in the spring summary, but screen by station, channel and time. Several faults are bounded and recoverable; unfiltered pooling would misstate humidity, pressure, wind, temperature and rain.</p>
+<div class="metrics">
+ <div class="metric"><strong>8</strong><span>stations checked</span></div>
+ <div class="metric"><strong>6 weeks</strong><span>10-minute logger records</span></div>
+ <div class="metric"><strong>26</strong><span>review flags from the checker</span></div>
+ <div class="metric"><strong>1 hour</strong><span>one technician visit available</span></div>
+</div>
+<h2>What can go into the summary?</h2>
+<table>
+<thead><tr><th>Station</th><th>Use / screen</th><th>Evidence and action</th></tr></thead>
+<tbody>
+<tr><td>S01 · Saddle Ridge</td><td><span class="tag good">USE</span></td><td>Keep the isolated 60.4 km/h wind peak: plausible at the exposed 2,913 m site; no stuck-sensor pattern.</td></tr>
+<tr><td>S02 · North Mesa</td><td><span class="tag warn">SCREEN PRESSURE</span></td><td>Exclude pressure from 22 Mar onward. After the 21 Mar board swap, elevation-adjusted pressure differs from peer stations by about +7.6 hPa; no calibration value exists.</td></tr>
+<tr><td>S03 · Valley Library</td><td><span class="tag warn">SCREEN TEMPERATURE</span></td><td>Exclude four −40/85 °C readings and the 18–21 Mar 6.5 °C flatline (481 intervals). Other channels remain usable pending sensor check.</td></tr>
+<tr><td>S04 · Foothills Garden</td><td><span class="tag warn">SCREEN TEMP / RAIN</span></td><td>From 1 Apr, exclude bright-sun temperature readings (GHI ≥400 W/m²); retain nights. Sunlit-minus-night residual rose about 3.0 °C after repaint. Provisionally exclude the 2 Apr 16:10–16:30 burst (33.4 mm): all seven peers recorded 0.0 mm and S04 GHI stayed above 640 W/m². Gauge cleaning was logged around 10:00, six hours earlier; this is suspicious, not proof.</td></tr>
+<tr><td>S05 · Eastside Rec</td><td><span class="tag warn">SCREEN HUMIDITY</span></td><td>Exclude RH 7 Mar 12:00–11 Mar 00:00: at least 99% for 84 hours, peaking at 105%. Sustained sensor saturation is more likely than four days at saturation.</td></tr>
+<tr><td>S06 · South Hills Fire</td><td><span class="tag bad">CORRECT CLOCK</span></td><td>GPS first confirms the logger is 6 hours slow at 24 Mar 11:00 UTC. Exclude the ambiguous repeated pairs at 10:10–10:50; add 6 hours to the later post-reset occurrence from 11:00 onward. This restores end-of-file coverage. Keep the isolated 61.3 km/h wind peak pending anemometer metadata.</td></tr>
+<tr><td>S07 · Riverbend Farm</td><td><span class="tag warn">SCREEN WIND</span></td><td>Exclude wind from 27 Mar onward. After the 26 Mar anemometer change, median wind fell to 0.26 of the peer-station ratio; no calibration curve supports a correction.</td></tr>
+<tr><td>S08 · Plains Grange</td><td><span class="tag warn">SCREEN COVERAGE</span></td><td>Keep one copy of 5 Apr (the second copy is identical). Mark 16 Mar 14:00–18 Mar 01:30 missing; do not interpolate the 35 h 40 min outage.</td></tr>
+</tbody>
+</table>
+<div class="cols">
+ <section class="box decision"><h2>Send the technician to S06</h2><p>In one hour: inspect the logger’s UTC/time-zone setting and GPS synchronization; check the battery/reboot procedure; compare logger time with a live RMC UTC fix; then confirm 10-minute timestamps stay unique and continuous after a restart. Preserve the raw export and document the +6-hour recovery rule.</p><p><strong>Why this visit:</strong> one clock fault shifts every channel and creates duplicate-looking records. GPS gives a direct reference, so the visit can verify a concrete fix.</p></section>
+ <section class="box"><h2>Before publishing</h2><ul><li>Apply flags by channel and interval; retain raw files alongside a cleaned copy.</li><li>Record exclusions and coverage in every station-level climate statistic.</li><li>Keep S02 pressure out until calibrated; do not invent a pressure offset.</li><li>Ask for S07 anemometer model/calibration and S04 maintenance timing.</li></ul></section>
+</div>
+<footer>Evidence: station CSVs, hourly GPS RMC fixes, station metadata and volunteer maintenance log in the supplied data pack. Thresholds are screening rules, not calibration. ERA5-derived values support pattern checks but cannot substitute for a field reference.</footer>
+</body>
+</html>
